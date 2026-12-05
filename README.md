@@ -2,7 +2,7 @@
 
 Tracker for oil tankers in and out of the Westridge, Suncor and Parkland oil terminals in Vancouver and the Kitimat terminal. Data collection began May 1, 2024, when the TransMountain Expansion (TMX) pipeline came online.
 
-App uses [aisstream.io](https://aisstream.io/) to track moored tankers.
+App uses [aisstream.io](https://aisstream.io/) to track moored tankers in Burrard inlet and [AisFriends.com](https://www.aisfriends.com/) to monitor Kitimat terminal. AisFriends account must have an active AIS station in the account for API access.
 
 Additional ship details are sourced from [Equasis.org](https://www.equasis.org/).
 
@@ -14,6 +14,7 @@ Local & remote (github actions) scripts expect the following environment (.env) 
 - API_KEY_AISSTREAM='xxx'
 - PASS_EQUASIS='xxx'
 - LOGIN_EQUASIS='xxx'
+- AIS_KEY_AISFRIENDS='xxx'
 
 <em>NOTE: I have not yet tested a clean install from the github repo. There will almost certainly be bugs.</em>
 
