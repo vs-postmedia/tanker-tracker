@@ -68,4 +68,4 @@ See USCG for more info on AIS messages:
 | terminal | string | One of Westridge, Suncor, Parkland or Kitmat | Based on boundary boxes defined in [data/zone-coords.json](https://github.com/vs-postmedia/tanker-tracker/blob/master/data/zone-coords.json) |
 
 
-## AISFRIENDS Data Dictionary (kitimat.csv)
+## AisFriends Data Dictionary (kitimat.csv): [https://www.aisfriends.com/docs/api/v1](https://www.aisfriends.com/docs/api/v1)
