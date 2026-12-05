@@ -20,7 +20,7 @@ async function init() {
 	await aisFriends.init(aisFriendsUrl, aisFriendsApiKey, kitimat_locode);
 
 	// open stream
-	// await aisStream.init(aisWs, aisApiKey, runtime);
+	await aisStream.init(aisWs, aisApiKey, runtime);
 }
 
 // kick isht off!!!
