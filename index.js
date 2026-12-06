@@ -14,7 +14,7 @@ const aisWs = 'wss://stream.aisstream.io/v0/stream'; // AISStream websocket
 async function init() {
 	console.log(`Node version: ${process.version}`);
 	const aisApiKey = process.env.API_KEY_AISSTREAM;
-	const aisFriendsApiKey = process.env.AIS_KEY_AISFRIENDS;
+	const aisFriendsApiKey = process.env.API_KEY_AISFRIENDS;
 	
 	// search kitimat for ships
 	await aisFriends.init(aisFriendsUrl, aisFriendsApiKey, kitimat_locode);
