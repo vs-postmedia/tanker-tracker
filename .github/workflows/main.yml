@@ -43,6 +43,7 @@ jobs:
       - name: Run the scraper
         env:
           API_KEY_AISSTREAM: ${{ secrets.API_KEY_AISSTREAM }}
+          API_KEY_AISFRIENDS: ${{ secrets.API_KEY_AISFRIENDS }}
           LOGIN_EQUASIS: ${{ secrets.LOGIN_EQUASIS }}
           PASS_EQUASIS: ${{ secrets.PASS_EQUASIS }}
         run: |
