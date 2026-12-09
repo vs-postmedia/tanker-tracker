@@ -1,20 +1,21 @@
 import { promises as fs } from 'fs';
 import saveData from './save-data.js';
 import { point, polygon } from '@turf/helpers';
-import zones from '../data/static/zone-coords.js';
 import remoteCache from '../data/current-ships.js';
 import booleanPointInPolygon from '@turf/boolean-point-in-polygon';
 
-// import ships from '../data/aisfriends-response.js';
 
 // VARS
+let bbox;
+let locode = '';
+const MOORED_NAVSTAT = 5;
 let local_cache_modified = false;
 const local_cache = [...remoteCache];
-const kitimat_data_filepath = './data/kitimat';
+const data_filepath = './data/tanker-arrivals';
 const remoteCache_filepath = './data/current-ships';
 // https://api.vesselfinder.com/docs/ref-aistypes.html
 const tanker_types = [80, 81, 82, 83, 84, 85, 86, 87, 88, 89]; // 80+ === tanker
-const MOORED_NAVSTAT = 5;
+const aisFriendsUrl = 'https://www.aisfriends.com/api/public/v1/'; // AisFriends api
 
 
 function checkShipCache(ships) {
@@ -38,7 +39,7 @@ function checkShipCache(ships) {
 	}
 }
 
-function removeMissingKitimatShips(ships) {
+function removeMissingShips(ships) {
 	const currentImos = new Set();
 	for (const ship of ships) {
 		if (!ship || (typeof ship.imo !== 'number' && typeof ship.imo !== 'string') ||
@@ -59,12 +60,12 @@ function removeMissingKitimatShips(ships) {
 	}
 }
 
-async function fetchArrivals(url, apiKey) {
+async function fetchArrivals(apiKey) {
 	let data;
-	console.log('Checking Kitimat terminal for moored tankers...');
+	console.log('Checking terminals for moored tankers...');
 
-	const [south, west] = zones.kitimat_bbox[2];
-	const [north, east] = zones.kitimat_bbox[0];
+	const [south, west] = bbox[2];
+	const [north, east] = bbox[0];
 
 	const params = new URLSearchParams({
 		lat_min: south,
@@ -74,9 +75,7 @@ async function fetchArrivals(url, apiKey) {
 		format: 'json'
 	});
 
-	// console.log(`${url}vessels/bounding-box?${params.toString()}`)
-
-	const vessels = await fetch(`${url}vessels/bounding-box?${params.toString()}`, 
+	const vessels = await fetch(`${aisFriendsUrl}vessels/bounding-box?${params.toString()}`, 
 		{ headers: { Authorization: `Bearer ${apiKey}`, Accept: 'application/json' }
 	});
 
@@ -99,11 +98,12 @@ async function fetchArrivals(url, apiKey) {
 	return data;
 }
 
-async function fetchDepartures(url, apiKey, locode) {
+// unused
+async function fetchDepartures(apiKey, locode) {
 	console.log(`Checking departures from ${locode}`);
 	console.log(`${url}ports/departures/${locode}`)
 
-	const departures = await fetch(`${url}ports/departures/${locode}`, 
+	const departures = await fetch(`${aisFriendsUrl}ports/departures/${locode}`, 
 		{ headers: { Authorization: `Bearer ${apiKey}`, Accept: 'application/json' }
 	});
 
@@ -115,19 +115,25 @@ async function fetchDepartures(url, apiKey, locode) {
 	return await departures.json();
 }
 
-async function init(url, apiKey, locode) {
+async function init(apiKey, terminal) {
+	// set locode & bbox
+	locode = terminal.locode
+	bbox = terminal.bbox;
+
 	// aisfriends API call
-	const ships = await fetchArrivals(url, apiKey);
+	const ships = await fetchArrivals(apiKey);
 	const moored_tankers = ships.filter(vessel => vessel.type === 'Tanker');
 
 	if (moored_tankers.length > 0) {
-		console.log(`Found ${moored_tankers.length} moored tanker(s) at Kitimat`);
-		moored_tankers.forEach(d => { d.terminal = 'Kitimat'; });
+		console.log(`Found ${moored_tankers.length} moored tanker(s) at ${terminal.name}`);
+		moored_tankers.forEach(d => { d.terminal = terminal.name; });
 	} else {
-		console.log('No moored tankers found at Kitimat');
+		console.log(`No moored tankers found at ${terminal.name}`);
 	}
 
-	removeMissingKitimatShips(ships);
+	if (terminal.name === 'Kitimat') {
+		removeMissingShips(ships);
+	}
 	// check if a new ship was added to the local cache
 	const cacheSizeBeforeAdditions = local_cache.length;
 	checkShipCache(moored_tankers);
@@ -141,7 +147,7 @@ async function init(url, apiKey, locode) {
 
 		if (shipsAdded) {
 			// save to disk
-			await saveData(moored_tankers, { filepath: kitimat_data_filepath, format: 'csv', append: true });
+			await saveData(moored_tankers, { filepath: data_filepath, format: 'csv', append: true });
 		}
 	}
 

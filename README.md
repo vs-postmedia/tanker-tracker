@@ -22,6 +22,7 @@ Local & remote (github actions) scripts expect the following environment (.env) 
 See USCG for more info on AIS messages: 
     – https://www.navcen.uscg.gov/ais-messages
     – https://api.vesselfinder.com/docs/ref-navstat.html
+    – https://marineactivity.com/codes/ 
 
 | Navigation Status | Description |
 | --- | --- |

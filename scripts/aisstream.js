@@ -307,9 +307,6 @@ async function init(url, apiKey, runtime) {
 	// start web socket to aisstream
 	openWebSocket(url, apiKey);
 
-	// check for ships moored in kitmat
-	openWebSocket(url, apiKey);
-
 	// convert runtime to ms
 	const streamDuration = (runtime * 60) * 1000;
 
