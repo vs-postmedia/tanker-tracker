@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import aisHub from './scripts/aishub.js';
+// import aisHub from './scripts/aishub.js';
 import aisFriends from './scripts/aisfriends.js';
 import aisStream from './scripts/aisstream.js';
 import terminals from './data/static/terminals.js';
@@ -27,12 +27,12 @@ async function init() {
 			await new Promise(resolve => setTimeout(resolve, delay * 60 * 1000));
 		}
 		await aisFriends.init(aisFriendsApiKey, terminals[i]);
-		await aisHub.init(aisHubApiKey, terminals[i]);
+		// await aisHub.init(aisHubApiKey, terminals[i]);
 	}
 	
 
 	// open stream
-	// await aisStream.init(aisWs, aisApiKey, runtime);
+	await aisStream.init(aisWs, aisApiKey, runtime);
 
 	console.log('Shutting down')
 }
