@@ -20,14 +20,18 @@ async function init() {
 	const aisFriendsApiKey = process.env.API_KEY_AISFRIENDS;
 
 	console.log(terminals)
+
+	// aisfriends for kitimat
+	await aisFriends.init(aisFriendsApiKey, terminals.filter(d => d.name === 'Kitimat')[0]);
 	
-	// search each terminal for ships
-	for (let i = 0; i < terminals.length; i++) {
+	// aishub for burrard inlet
+	const burrard = terminals.filter(d => d.name !== 'Kitimat');
+	for (let i = 0; i < burrard.length; i++) {
 		if (i > 0) {
 			await new Promise(resolve => setTimeout(resolve, delay * 60 * 1000));
 		}
-		await aisFriends.init(aisFriendsApiKey, terminals[i]);
-		await aisHub.init(aisHubApiKey, terminals[i]);
+		// await aisFriends.init(aisFriendsApiKey, terminals[i]);
+		await aisHub.init(aisHubApiKey, burrard[i]);
 	}
 	
 

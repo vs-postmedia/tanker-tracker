@@ -11,7 +11,7 @@ let locode = '';
 const MOORED_NAVSTAT = 5;
 let local_cache_modified = false;
 const local_cache = [...remoteCache];
-const data_filepath = './data/tanker-arrivals';
+const data_filepath = './data/kitimat';
 const remoteCache_filepath = './data/current-ships';
 // https://api.vesselfinder.com/docs/ref-aistypes.html
 const tanker_types = [80, 81, 82, 83, 84, 85, 86, 87, 88, 89]; // 80+ === tanker
