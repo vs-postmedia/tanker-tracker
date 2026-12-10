@@ -1,12 +1,13 @@
 import 'dotenv/config';
-import aisFriends from './scripts/kitimat.js';
+import aisHub from './scripts/aishub.js';
+import aisFriends from './scripts/aisfriends.js';
 import aisStream from './scripts/aisstream.js';
 import terminals from './data/static/terminals.js';
 
 
 
 // VARS
-const delay = 2 * 60 * 1000; // how long to wait between aisfriends api calls
+const delay = 5;  // how long to wait between aisfriends api calls (in min)
 const runtime = 50; // how long websocket will stay open, in minutes
 const ships_data_filepath = './data/ships-data';
 const aisWs = 'wss://stream.aisstream.io/v0/stream'; // AISStream websocket
@@ -15,6 +16,7 @@ const aisWs = 'wss://stream.aisstream.io/v0/stream'; // AISStream websocket
 async function init() {
 	console.log(`Node version: ${process.version}`);
 	const aisApiKey = process.env.API_KEY_AISSTREAM;
+	const aisHubApiKey = process.env.API_KEY_AISHUB;
 	const aisFriendsApiKey = process.env.API_KEY_AISFRIENDS;
 
 	console.log(terminals)
@@ -22,14 +24,15 @@ async function init() {
 	// search each terminal for ships
 	for (let i = 0; i < terminals.length; i++) {
 		if (i > 0) {
-			await new Promise(resolve => setTimeout(resolve, delay));
+			await new Promise(resolve => setTimeout(resolve, delay * 60 * 1000));
 		}
 		await aisFriends.init(aisFriendsApiKey, terminals[i]);
+		await aisHub.init(aisHubApiKey, terminals[i]);
 	}
 	
 
 	// open stream
-	await aisStream.init(aisWs, aisApiKey, runtime);
+	// await aisStream.init(aisWs, aisApiKey, runtime);
 
 	console.log('Shutting down')
 }
