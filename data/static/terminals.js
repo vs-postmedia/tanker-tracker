@@ -7,17 +7,17 @@ export default [
     },
     {
         name: 'Parkland',
-        locode: 'CAKTM',
+        locode: 'CAVAN',
         bbox: zones.parkland
     },
     {
         name: 'Suncor',
-        locode: 'CAKTM',
+        locode: 'CABUB',
         bbox: zones.suncor
     },
     {
         name: 'Westridge',
-        locode: 'CAKTM',
+        locode: 'CAVAN',
         bbox: zones.westridge
     }
 ]
