@@ -19,24 +19,23 @@ async function init() {
 	const aisHubApiKey = process.env.API_KEY_AISHUB;
 	const aisFriendsApiKey = process.env.API_KEY_AISFRIENDS;
 
-	console.log(terminals)
+	// console.log(terminals)
 
-	// aisfriends for kitimat
-	await aisFriends.init(aisFriendsApiKey, terminals.filter(d => d.name === 'Kitimat')[0]);
+	// // aisfriends for kitimat
+	// await aisFriends.init(aisFriendsApiKey, terminals.filter(d => d.name === 'Kitimat')[0]);
 	
-	// aishub for burrard inlet
-	const burrard = terminals.filter(d => d.name !== 'Kitimat');
-	for (let i = 0; i < burrard.length; i++) {
-		if (i > 0) {
-			await new Promise(resolve => setTimeout(resolve, delay * 60 * 1000));
-		}
-		// await aisFriends.init(aisFriendsApiKey, terminals[i]);
-		await aisHub.init(aisHubApiKey, burrard[i]);
-	}
+	// // aishub for burrard inlet
+	// const burrard = terminals.filter(d => d.name !== 'Kitimat');
+	// for (let i = 0; i < burrard.length; i++) {
+	// 	if (i > 0) {
+	// 		await new Promise(resolve => setTimeout(resolve, delay * 60 * 1000));
+	// 	}
+	// 	await aisHub.init(aisHubApiKey, burrard[i]);
+	// }
 	
 
 	// open stream
-	// await aisStream.init(aisWs, aisApiKey, runtime);
+	await aisStream.init(aisWs, aisApiKey, runtime);
 
 	console.log('Shutting down')
 }
