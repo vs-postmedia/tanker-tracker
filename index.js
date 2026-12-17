@@ -33,7 +33,7 @@ async function init() {
 	
 
 	// open stream
-	await aisStream.init(aisWs, aisApiKey, runtime);
+	// await aisStream.init(aisWs, aisApiKey, runtime);
 
 	console.log('Shutting down')
 }
