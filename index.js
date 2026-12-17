@@ -19,8 +19,6 @@ async function init() {
 	const aisHubApiKey = process.env.API_KEY_AISHUB;
 	const aisFriendsApiKey = process.env.API_KEY_AISFRIENDS;
 
-	console.log(terminals)
-
 	// aisfriends for kitimat
 	await aisFriends.init(aisFriendsApiKey, terminals.filter(d => d.name === 'Kitimat')[0]);
 	
