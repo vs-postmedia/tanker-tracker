@@ -1,13 +1,12 @@
 import Papa from 'papaparse';
 import { promises as fs } from 'fs';
 import saveData from './save-data.js';
-import remoteCache from '../data/current-ships.js';
+import local_cache from '../data/current-ships.js';
 
 
 // VARS
 let local_cache_modified = false;
-const local_cache = [...remoteCache];
-const data_filepath = './data/output/aishub.csv';
+const data_filepath = './data/aishub.csv';
 const remoteCache_filepath = './data/current-ships';
 // https://www.aishub.net/api
 const aisHubUrl = 'https://data.aishub.net/ws.php'; // AISHub api (max 1 request per minute)
@@ -150,6 +149,7 @@ async function init(apiKey, terminal) {
 
 	if (moored_tankers.length > 0) {
 		console.log(`AISHUB: Found ${moored_tankers.length} moored tanker(s) at ${terminal.name}`);
+		console.log(moored_tankers)
 	} else {
 		console.log(`AISHUB: No moored tankers found at ${terminal.name}`);
 	}

@@ -1,7 +1,7 @@
 import { promises as fs } from 'fs';
 import saveData from './save-data.js';
 import { point, polygon } from '@turf/helpers';
-import remoteCache from '../data/current-ships.js';
+import local_cache from '../data/current-ships.js';
 import booleanPointInPolygon from '@turf/boolean-point-in-polygon';
 
 
@@ -10,7 +10,6 @@ let bbox;
 let locode = '';
 const MOORED_NAVSTAT = 5;
 let local_cache_modified = false;
-const local_cache = [...remoteCache];
 const data_filepath = './data/kitimat';
 const remoteCache_filepath = './data/current-ships';
 // https://api.vesselfinder.com/docs/ref-aistypes.html
