@@ -19,6 +19,10 @@ async function init() {
 	const aisHubApiKey = process.env.API_KEY_AISHUB;
 	const aisFriendsApiKey = process.env.API_KEY_AISFRIENDS;
 
+	if (!aisHubApiKey?.trim()) {
+		throw new Error('API_KEY_AISHUB is missing. Set it to your AISHub API username (as a GitHub Actions secret when running the workflow).');
+	}
+
 	console.log(terminals)
 
 	// aisfriends for kitimat
