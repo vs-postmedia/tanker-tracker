@@ -1,1 +1,1 @@
-export default [{"ImoNumber":1024493,"MMSI":352006324,"Name":"NAVE HINA","terminal":"Suncor"},{"ImoNumber":9779939,"MMSI":538007126,"Name":"SEAWAYS REYES","terminal":"Westridge"}]
+export default [{"ImoNumber":1024493,"MMSI":352006324,"Name":"NAVE HINA","terminal":"Suncor"},{"ImoNumber":9779939,"MMSI":538007126,"Name":"SEAWAYS REYES","terminal":"Westridge"},{"ImoNumber":9783423,"MMSI":563026200,"Name":"RONG LIN WAN","terminal":"Westridge"}]
