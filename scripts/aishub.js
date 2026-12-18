@@ -10,6 +10,8 @@ const data_filepath = './data/aishub.csv';
 const remoteCache_filepath = './data/current-ships';
 // https://www.aishub.net/api
 const aisHubUrl = 'https://data.aishub.net/ws.php'; // AISHub api (max 1 request per minute)
+const rateLimitRetryDelay = 65 * 1000;
+const rateLimitRetries = 2;
 const columns = [
 	'ImoNumber', 'MMSI', 'Name', 'CallSign', 'Type', 'Dimension', 'Draught',
 	'Destination', 'Eta', 'time_utc', 'latitude', 'longitude', 'NavStatus', 'terminal'
@@ -102,35 +104,42 @@ async function fetchArrivals(apiKey, bbox) {
 		lonmax: Math.max(...lons)
 	});
 
-	const response = await fetch(`${aisHubUrl}?${params.toString()}`, { headers: { Accept: 'application/json' } });
+	for (let attempt = 0; ; attempt++) {
+		const response = await fetch(`${aisHubUrl}?${params.toString()}`, { headers: { Accept: 'application/json' } });
 
-	if (!response.ok) {
-		const details = await response.text();
-		throw new Error(`AISHUB: Vessel API request failed: ${response.status} ${response.statusText}${details ? ` - ${details}` : ''}`);
-	}
+		if (!response.ok) {
+			const details = await response.text();
+			throw new Error(`AISHUB: Vessel API request failed: ${response.status} ${response.statusText}${details ? ` - ${details}` : ''}`);
+		}
 
-	const body = await response.text();
-	if (!body.trim()) {
-		throw new Error('AISHUB: Vessel API returned an empty response');
-	}
+		const body = await response.text();
+		if (!body.trim()) {
+			throw new Error('AISHUB: Vessel API returned an empty response');
+		}
 
-	let data;
-	try {
-		data = JSON.parse(body);
-	} catch {
-		throw new Error(`AISHUB: Vessel API returned invalid JSON (HTTP ${response.status}): ${body.slice(0, 1000)}`);
-	}
+		let data;
+		try {
+			data = JSON.parse(body);
+		} catch {
+			throw new Error(`AISHUB: Vessel API returned invalid JSON (HTTP ${response.status}): ${body.slice(0, 1000)}`);
+		}
 
-	// response is [header, vessels]; on error only the header is returned
-	const header = Array.isArray(data) ? data[0] : null;
-	if (!header || header.ERROR) {
-		throw new Error(`AISHUB: Vessel API returned an error: ${header?.ERROR_MESSAGE || JSON.stringify(data)}`);
-	}
-	if (!Array.isArray(data[1])) {
-		throw new Error(`AISHUB: Vessel API returned an unexpected response: ${JSON.stringify(data)}`);
-	}
+		// response is [header, vessels]; on error only the header is returned
+		const header = Array.isArray(data) ? data[0] : null;
+		if (header?.ERROR && header.ERROR_MESSAGE === 'Too frequent requests!' && attempt < rateLimitRetries) {
+			console.log(`AISHUB: Rate limit reached; retrying in ${rateLimitRetryDelay / 1000} seconds (retry ${attempt + 1}/${rateLimitRetries}).`);
+			await new Promise(resolve => setTimeout(resolve, rateLimitRetryDelay));
+			continue;
+		}
+		if (!header || header.ERROR) {
+			throw new Error(`AISHUB: Vessel API returned an error: ${header?.ERROR_MESSAGE || JSON.stringify(data)}`);
+		}
+		if (!Array.isArray(data[1])) {
+			throw new Error(`AISHUB: Vessel API returned an unexpected response: ${JSON.stringify(data)}`);
+		}
 
-	return data[1];
+		return data[1];
+	}
 }
 
 // append rows to the csv, writing the header if the file is new or empty
