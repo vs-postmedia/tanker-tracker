@@ -1,1 +1,1 @@
-export default [{"ImoNumber":9793387,"MMSI":563022800,"Name":"ORIENT INNOVATION","terminal":"Suncor"},{"ImoNumber":9388364,"MMSI":215743000,"Name":"MERBABU","terminal":"Westridge"}]
+export default [{"ImoNumber":9793387,"MMSI":563022800,"Name":"ORIENT INNOVATION","terminal":"Suncor"},{"ImoNumber":9388364,"MMSI":215743000,"Name":"MERBABU","terminal":"Westridge"},{"ImoNumber":9744025,"MMSI":310779000,"Name":"GASLOG GLADSTONE","terminal":"Kitimat"}]
