@@ -1,1 +1,1 @@
-export default [{"ImoNumber":1059668,"MMSI":636026557,"Name":"NAVE ORBIT","terminal":"Westridge"}]
+export default [{"ImoNumber":1059668,"MMSI":636026557,"Name":"NAVE ORBIT","terminal":"Westridge"},{"ImoNumber":9783019,"MMSI":255806059,"Name":"NORDINDEPENDENCE","terminal":"Westridge"}]
