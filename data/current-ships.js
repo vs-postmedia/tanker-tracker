@@ -1,1 +1,1 @@
-export default [{"ImoNumber":9783019,"MMSI":255806059,"Name":"NORDINDEPENDENCE","terminal":"Westridge"},{"ImoNumber":9933638,"MMSI":636021583,"Name":"DEE4 KASTANIA","terminal":"Westridge"}]
+export default [{"ImoNumber":9783019,"MMSI":255806059,"Name":"NORDINDEPENDENCE","terminal":"Westridge"},{"ImoNumber":9933638,"MMSI":636021583,"Name":"DEE4 KASTANIA","terminal":"Westridge"},{"ImoNumber":9590905,"MMSI":229402000,"Name":"CEPOLIS","terminal":"Suncor"}]
