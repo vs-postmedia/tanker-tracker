@@ -1,1 +1,1 @@
-export default [{"ImoNumber":9712864,"MMSI":219030726,"Name":"TORM HANNAH","terminal":"Westridge"},{"ImoNumber":9838242,"MMSI":538010452,"Name":"PIS KERINCI","terminal":"Westridge"}]
+export default [{"ImoNumber":9712864,"MMSI":219030726,"Name":"TORM HANNAH","terminal":"Westridge"},{"ImoNumber":9838242,"MMSI":538010452,"Name":"PIS KERINCI","terminal":"Westridge"},{"ImoNumber":9659725,"MMSI":636017445,"Name":"MARIA ENERGY","terminal":"Kitimat"}]
